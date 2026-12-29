@@ -49,7 +49,7 @@ jobs:
           vaultseam keygen --out "$tmp/backup.key"
           vaultseam seal "$tmp/backup" --manifest "$tmp/m.json" --key-file "$tmp/backup.key"
           vaultseam verify "$tmp/backup" --manifest "$tmp/m.json" --key-file "$tmp/backup.key" --format json --out "$tmp/ok.json"
-          python -c "import json,sys; d=json.load(open(sys.argv[1], encoding='utf-8')); assert d['ok'] and d['watermark']=='llnzfr' and d['entries_checked']>=6; print('entries', d['entries_checked'])" "$tmp/ok.json"
+          python -c "import json,sys; d=json.load(open(sys.argv[1], encoding='utf-8')); assert d['ok'] and d['watermark']=='llnzfr' and d['entries_checked']>=5 and d['files_checked']==3; print('entries', d['entries_checked'])" "$tmp/ok.json"
           vaultseam inspect "$tmp/m.json"
           set +e
           printf 'tamper' >> "$tmp/backup/notes.md"

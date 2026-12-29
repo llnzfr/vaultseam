@@ -49,7 +49,7 @@ jobs:
           vaultseam keygen --out "$tmp/backup.key"
           vaultseam seal "$tmp/backup" --manifest "$tmp/m.json" --key-file "$tmp/backup.key"
           vaultseam verify "$tmp/backup" --manifest "$tmp/m.json" --key-file "$tmp/backup.key" --format json --out "$tmp/ok.json"
-          python -c "import json; d=json.load(open('$tmp/ok.json', encoding='utf-8')); assert d['ok'] and d['watermark']=='llnzfr' and d['entries_checked']>=6; print('entries', d['entries_checked'])"
+          python -c "import json,sys; d=json.load(open(sys.argv[1], encoding='utf-8')); assert d['ok'] and d['watermark']=='llnzfr' and d['entries_checked']>=6; print('entries', d['entries_checked'])" "$tmp/ok.json"
           vaultseam inspect "$tmp/m.json"
           set +e
           printf 'tamper' >> "$tmp/backup/notes.md"
@@ -60,7 +60,7 @@ jobs:
           set -e
           test "$diff_code" -eq 1
           test "$quick_code" -eq 1
-          python -c "import json; p='$tmp/m.json'; d=json.load(open(p, encoding='utf-8')); d['entries'][0]['sha256']='0'*64; json.dump(d, open(p, 'w', encoding='utf-8'))"
+          python -c "import json,sys; p=sys.argv[1]; d=json.load(open(p, encoding='utf-8')); d['entries'][0]['sha256']='0'*64; json.dump(d, open(p, 'w', encoding='utf-8'))" "$tmp/m.json"
           set +e
           vaultseam verify "$tmp/backup" --manifest "$tmp/m.json" --key-file "$tmp/backup.key" 2>/dev/null
           tamper_code=$?

@@ -63,7 +63,7 @@ def verify_tree(manifest: dict, root: str | Path, mode: str = "full", excludes: 
         full = base / Path(*rel.split("/"))
         try:
             info = full.lstat()
-        except FileNotFoundError:
+        except (FileNotFoundError, NotADirectoryError):
             issues.append({"kind": "missing", "path": rel, "detail": "absent from backup tree"})
             continue
         except OSError as exc:

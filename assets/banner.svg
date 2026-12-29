@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="vaultseam banner">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#08131a"/>
+      <stop offset="1" stop-color="#10261f"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#34d399"/>
+      <stop offset="1" stop-color="#60a5fa"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="320" rx="24" fill="url(#bg)"/>
+  <g transform="translate(1085,150)">
+    <path d="M0 -74 L70 -48 L70 8 C70 46 40 68 0 82 C-40 68 -70 46 -70 8 L-70 -48 Z" fill="#0b1f1a" stroke="url(#accent)" stroke-width="6"/>
+    <path d="M0 -74 L0 82" stroke="#34d399" stroke-width="4" stroke-dasharray="10 8"/>
+    <circle cx="0" cy="-14" r="12" fill="none" stroke="#e2e8f0" stroke-width="6"/>
+    <path d="M0 -2 L0 24" stroke="#e2e8f0" stroke-width="6" stroke-linecap="round"/>
+    <path d="M-34 40 L-18 52 L8 34" fill="none" stroke="#60a5fa" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="72" y="124" font-family="Segoe UI, Arial, sans-serif" font-size="72" font-weight="700" fill="#f8fafc">vaultseam</text>
+  <text x="74" y="172" font-family="Segoe UI, Arial, sans-serif" font-size="24" fill="#d1fae5">Offline backup integrity manifests — SHA-256 hashes, canonical JSON, HMAC-SHA256 seal</text>
+  <rect x="74" y="202" width="270" height="6" rx="3" fill="url(#accent)"/>
+  <text x="74" y="256" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#6ee7b7">llnzfr  ·  v1.0.0  ·  Python 3.11+  ·  MIT  ·  seal, verify, diff, inspect</text>
+</svg>

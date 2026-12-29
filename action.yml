@@ -1,0 +1,43 @@
+name: vaultseam
+description: Verify an offline backup tree against a sealed vaultseam manifest. Fails on differences or a bad manifest MAC.
+inputs:
+  root:
+    description: Backup tree to verify.
+    required: true
+  manifest:
+    description: Path to the sealed manifest JSON.
+    required: true
+  key-file:
+    description: Raw key file. Leave empty when the manifest uses a passphrase (set VAULTSEAM_PASSPHRASE from a secret).
+    required: false
+    default: ""
+  mode:
+    description: full (hash every file) or quick (existence, type and size only).
+    required: false
+    default: full
+  format:
+    description: Report format (text or json).
+    required: false
+    default: text
+runs:
+  using: composite
+  steps:
+    - name: Install vaultseam
+      shell: bash
+      run: python -m pip install --quiet "${{ github.action_path }}"
+    - name: Verify backup tree
+      shell: bash
+      env:
+        VAULTSEAM_PASSPHRASE: ${{ env.VAULTSEAM_PASSPHRASE }}
+      run: |
+        args=(verify "${{ inputs.root }}" --manifest "${{ inputs.manifest }}" --mode "${{ inputs.mode }}" --format "${{ inputs.format }}")
+        if [ -n "${{ inputs.key-file }}" ]; then
+          args+=(--key-file "${{ inputs.key-file }}")
+        fi
+        vaultseam "${args[@]}" | tee vaultseam-report.txt
+        {
+          echo '### vaultseam'
+          echo '```'
+          cat vaultseam-report.txt
+          echo '```'
+        } >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+*.key
+demo.manifest.json
+demo2.manifest.json
+demo-report.json
